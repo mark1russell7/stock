@@ -3,7 +3,7 @@
 // The SHA-256 of the source file: 037df0d301126acd8a48824506f04d49d8be1a1144b81fa69e4170228dc2e91a.
 // The import keeps 298 products. It skips the products with no pantry time, and these pantry times: {"Hours":4,"When Ripe":12,"Package use-by date":15}.
 
-import type { FoodKeeperProduct } from "./foodkeeper.ts";
+import type { FoodKeeperProduct } from "./foodkeeper-types.ts";
 
 export const FOODKEEPER_VERSION = { number: 128, date: "2018-09-06" } as const;
 

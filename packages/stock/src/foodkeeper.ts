@@ -2,6 +2,7 @@
 // (CC0 1.0). The core of the stock names no food. This entry gives a due rule for a lot whose label has no date.
 
 import { FOODKEEPER_PRODUCTS, FOODKEEPER_VERSION } from "./foodkeeper-data.ts";
+import type { FoodKeeperProduct, FoodKeeperTimed } from "./foodkeeper-types.ts";
 import type { DueRule } from "./types.ts";
 
 /** The citation of a dataset: its id, its title, its address, its license and its version. */
@@ -26,36 +27,7 @@ export const FOODKEEPER_SOURCE: FoodKeeperSource = {
   versionDate: FOODKEEPER_VERSION.date,
 };
 
-/**
- * The fields of each food of the FoodKeeper data.
- * The basis `purchase` counts from the date of purchase. The basis `stored` counts from the start of the storage.
- */
-export interface FoodKeeperBase {
-  /** The `ID` of the product in the FoodKeeper data. */
-  readonly id: number;
-  readonly name: string | null;
-  readonly subtitle: string | null;
-  readonly category: string | null;
-  readonly keywords: string | null;
-  readonly basis: "purchase" | "stored";
-}
-
-/** A food with a pantry time. The times are for quality, not for safety. */
-export interface FoodKeeperTimed extends FoodKeeperBase {
-  readonly min: number;
-  readonly max: number;
-  readonly unit: "day" | "week" | "month" | "year";
-}
-
-/** A food whose pantry time in the data is `Indefinitely`, for example granulated sugar or salt. */
-export interface FoodKeeperIndefinite extends FoodKeeperBase {
-  readonly unit: "indefinitely";
-  readonly min?: never;
-  readonly max?: never;
-}
-
-/** A food of the FoodKeeper data: a food with a pantry time, or a food that keeps with no limit. */
-export type FoodKeeperProduct = FoodKeeperTimed | FoodKeeperIndefinite;
+export type { FoodKeeperBase, FoodKeeperIndefinite, FoodKeeperProduct, FoodKeeperTimed } from "./foodkeeper-types.ts";
 
 export { FOODKEEPER_PRODUCTS };
 
