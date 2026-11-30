@@ -99,7 +99,7 @@ export function foodKeeperModule(result: FoodKeeperImport, sha256: string): stri
 // The SHA-256 of the source file: ${sha256}.
 // The import keeps ${result.products.length} products. It skips the products with no pantry time, and these pantry times: ${JSON.stringify(result.skipped)}.
 
-import type { FoodKeeperProduct } from "./foodkeeper.ts";
+import type { FoodKeeperProduct } from "./foodkeeper-types.ts";
 
 export const FOODKEEPER_VERSION = { number: ${result.version.number}, date: "${result.version.date}" } as const;
 
