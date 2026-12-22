@@ -202,7 +202,7 @@ export declare function stockLog(storage: LogStorage): StockLog;
 export declare function tasksWithin(tasks: readonly Task[], at: IsoDate, days: number): Task[];
 
 ### build/types.chunk.d.ts#DueRule
-type DueRule = {
+export type DueRule = {
   readonly kind: "label";
 } | {
   readonly kind: "days";
@@ -214,10 +214,10 @@ type DueRule = {
 };
 
 ### build/types.chunk.d.ts#IsoDate
-type IsoDate = string;
+export type IsoDate = string;
 
 ### build/types.chunk.d.ts#Lot
-interface Lot {
+export interface Lot {
   readonly id: string;
   readonly product: string;
   readonly place: PlaceId;
@@ -228,10 +228,10 @@ interface Lot {
 }
 
 ### build/types.chunk.d.ts#PlaceId
-type PlaceId = string;
+export type PlaceId = string;
 
 ### build/types.chunk.d.ts#ProductYield
-interface ProductYield {
+export interface ProductYield {
   readonly product: string;
   readonly resource: string;
   readonly perUnit: number;
@@ -239,13 +239,13 @@ interface ProductYield {
 }
 
 ### build/types.chunk.d.ts#RemoveReason
-type RemoveReason = "due" | "lost" | "moved";
+export type RemoveReason = "due" | "lost" | "moved";
 
 ### build/types.chunk.d.ts#SourceId
-type SourceId = string;
+export type SourceId = string;
 
 ### build/types.chunk.d.ts#StockEvent
-type StockEvent = {
+export type StockEvent = {
   readonly id: string;
   readonly kind: "add";
   readonly at: string;
@@ -270,7 +270,7 @@ type StockEvent = {
 };
 
 ### build/types.chunk.d.ts#Task
-interface Task {
+export interface Task {
   readonly id: string;
   readonly kind: "rotate" | "check" | "drill" | "review" | "buy";
   readonly due: IsoDate;
