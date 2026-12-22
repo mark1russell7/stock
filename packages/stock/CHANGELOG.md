@@ -1,5 +1,11 @@
 # @mark1russell7/stock
 
+## 0.4.3
+
+### Patch Changes
+
+- a40bdb8: The package comes from a build with newer versions of the build tools. Its API does not change.
+
 ## 0.4.2
 
 ### Patch Changes
