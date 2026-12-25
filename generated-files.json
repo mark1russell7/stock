@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/@mark1russell7/conventions/schema/generated-files.schema.json",
+  "files": [
+    {
+      "kind": "record",
+      "path": "packages/stock/src/foodkeeper-data.ts",
+      "writer": "node scripts/foodkeeper-import.ts <path of foodkeeper.json>",
+      "scope": "package",
+      "reason": "The source is a file that a person downloads, and a person reviews each changed rule in the diff."
+    }
+  ]
+}
