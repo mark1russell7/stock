@@ -256,7 +256,7 @@ export type StockEvent = {
   readonly at: string;
   readonly lot: string;
   readonly units: number;
-} | {
+} |   {
   readonly id: string;
   readonly kind: "correct";
   readonly at: string;
