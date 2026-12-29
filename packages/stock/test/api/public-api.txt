@@ -6,202 +6,69 @@
 
 ## . (build/index.d.ts): names
 
-type AppendResult: build/index.d.ts#AppendResult
-type Draw: build/index.d.ts#Draw
-type DrawPlan: build/index.d.ts#DrawPlan
-type DueRule: build/types.chunk.d.ts#DueRule
-type IsoDate: build/types.chunk.d.ts#IsoDate
-type LogStorage: build/index.d.ts#LogStorage
-type Lot: build/types.chunk.d.ts#Lot
-type PlaceId: build/types.chunk.d.ts#PlaceId
-type ProductYield: build/types.chunk.d.ts#ProductYield
+type AppendResult: .#AppendResult
+type Draw: .#Draw
+type DrawPlan: .#DrawPlan
+type DueRule: .#DueRule
+type IsoDate: .#IsoDate
+type LogStorage: .#LogStorage
+type Lot: .#Lot
+type PlaceId: .#PlaceId
+type ProductYield: .#ProductYield
 type Recurrence: @mark1russell7/algebra/clock#Recurrence (external)
-type RemoveReason: build/types.chunk.d.ts#RemoveReason
-type RemovedLot: build/index.d.ts#RemovedLot
-type Routine: build/index.d.ts#Routine
-type SourceId: build/types.chunk.d.ts#SourceId
-type StockEvent: build/types.chunk.d.ts#StockEvent
-type StockLog: build/index.d.ts#StockLog
-type StockState: build/index.d.ts#StockState
-type Task: build/types.chunk.d.ts#Task
-amounts: build/index.d.ts#amounts
-byDue: build/index.d.ts#byDue
-drawFirstExpiring: build/index.d.ts#drawFirstExpiring
-dueDate: build/index.d.ts#dueDate
-foldLog: build/index.d.ts#foldLog
-isUsable: build/index.d.ts#isUsable
-rotationDate: build/index.d.ts#rotationDate
-rotationTasks: build/index.d.ts#rotationTasks
-routineProblems: build/index.d.ts#routineProblems
-routineTasks: build/index.d.ts#routineTasks
-sortTasks: build/index.d.ts#sortTasks
-stockLog: build/index.d.ts#stockLog
-tasksWithin: build/index.d.ts#tasksWithin
+type RemoveReason: .#RemoveReason
+type RemovedLot: .#RemovedLot
+type Routine: .#Routine
+type SourceId: .#SourceId
+type StockEvent: .#StockEvent
+type StockLog: .#StockLog
+type StockState: .#StockState
+type Task: .#Task
+amounts: .#amounts
+byDue: .#byDue
+drawFirstExpiring: .#drawFirstExpiring
+dueDate: .#dueDate
+foldLog: .#foldLog
+isUsable: .#isUsable
+rotationDate: .#rotationDate
+rotationTasks: .#rotationTasks
+routineProblems: .#routineProblems
+routineTasks: .#routineTasks
+sortTasks: .#sortTasks
+stockLog: .#stockLog
+tasksWithin: .#tasksWithin
 
 ## ./foodkeeper (build/foodkeeper.d.ts): names
 
-FOODKEEPER_PRODUCTS: build/foodkeeper.d.ts#FOODKEEPER_PRODUCTS
-FOODKEEPER_SOURCE: build/foodkeeper.d.ts#FOODKEEPER_SOURCE
-type FoodKeeperBase: build/foodkeeper.d.ts#FoodKeeperBase
-type FoodKeeperIndefinite: build/foodkeeper.d.ts#FoodKeeperIndefinite
-type FoodKeeperProduct: build/foodkeeper.d.ts#FoodKeeperProduct
-FoodKeeperSource: build/foodkeeper.d.ts#FoodKeeperSource
-type FoodKeeperTimed: build/foodkeeper.d.ts#FoodKeeperTimed
-findFoodKeeper: build/foodkeeper.d.ts#findFoodKeeper
-foodKeeperRule: build/foodkeeper.d.ts#foodKeeperRule
-shelfLifeDays: build/foodkeeper.d.ts#shelfLifeDays
+FOODKEEPER_PRODUCTS: ./foodkeeper#FOODKEEPER_PRODUCTS
+FOODKEEPER_SOURCE: ./foodkeeper#FOODKEEPER_SOURCE
+type FoodKeeperBase: ./foodkeeper#FoodKeeperBase
+type FoodKeeperIndefinite: ./foodkeeper#FoodKeeperIndefinite
+type FoodKeeperProduct: ./foodkeeper#FoodKeeperProduct
+FoodKeeperSource: ./foodkeeper#FoodKeeperSource
+type FoodKeeperTimed: ./foodkeeper#FoodKeeperTimed
+findFoodKeeper: ./foodkeeper#findFoodKeeper
+foodKeeperRule: ./foodkeeper#foodKeeperRule
+shelfLifeDays: ./foodkeeper#shelfLifeDays
 
 ## Declarations
 
-### build/foodkeeper.d.ts#FOODKEEPER_PRODUCTS
-export declare const FOODKEEPER_PRODUCTS: readonly FoodKeeperProduct[];
-
-### build/foodkeeper.d.ts#FOODKEEPER_SOURCE
-export declare const FOODKEEPER_SOURCE: FoodKeeperSource;
-
-### build/foodkeeper.d.ts#FoodKeeperBase
-interface FoodKeeperBase {
-  readonly id: number;
-  readonly name: string | null;
-  readonly subtitle: string | null;
-  readonly category: string | null;
-  readonly keywords: string | null;
-  readonly basis: "purchase" | "stored";
-}
-
-### build/foodkeeper.d.ts#FoodKeeperIndefinite
-interface FoodKeeperIndefinite extends FoodKeeperBase {
-  readonly unit: "indefinitely";
-  readonly min?: never;
-  readonly max?: never;
-}
-
-### build/foodkeeper.d.ts#FoodKeeperProduct
-type FoodKeeperProduct = FoodKeeperTimed | FoodKeeperIndefinite;
-
-### build/foodkeeper.d.ts#FoodKeeperSource
-export interface FoodKeeperSource {
-  readonly id: string;
-  readonly title: string;
-  readonly url: string;
-  readonly license: string;
-  readonly licenseUrl: string;
-  readonly version: number;
-  readonly versionDate: string;
-}
-
-### build/foodkeeper.d.ts#FoodKeeperTimed
-interface FoodKeeperTimed extends FoodKeeperBase {
-  readonly min: number;
-  readonly max: number;
-  readonly unit: "day" | "week" | "month" | "year";
-}
-
-### build/foodkeeper.d.ts#findFoodKeeper
-export declare function findFoodKeeper(query: string): FoodKeeperProduct[];
-
-### build/foodkeeper.d.ts#foodKeeperRule
-export declare function foodKeeperRule(product: FoodKeeperProduct, end?: "min" | "max"): DueRule;
-
-### build/foodkeeper.d.ts#shelfLifeDays
-export declare function shelfLifeDays(product: FoodKeeperTimed, end?: "min" | "max"): number;
-export declare function shelfLifeDays(product: FoodKeeperProduct, end?: "min" | "max"): number | undefined;
-
-### build/index.d.ts#AppendResult
+### .#AppendResult
 type AppendResult = "added" | "present";
 
-### build/index.d.ts#Draw
+### .#Draw
 interface Draw {
   readonly lot: string;
   readonly units: number;
 }
 
-### build/index.d.ts#DrawPlan
+### .#DrawPlan
 interface DrawPlan {
   readonly draws: readonly Draw[];
   readonly short: number;
 }
 
-### build/index.d.ts#LogStorage
-interface LogStorage {
-  get(id: string): Promise<StockEvent | undefined>;
-  getAll(): Promise<StockEvent[]>;
-  set(id: string, value: StockEvent): Promise<void>;
-}
-
-### build/index.d.ts#RemovedLot
-interface RemovedLot {
-  readonly lot: Lot;
-  readonly at: string;
-  readonly why: RemoveReason;
-}
-
-### build/index.d.ts#Routine
-interface Routine {
-  readonly id: string;
-  readonly kind: "check" | "drill" | "review" | "buy";
-  readonly ref: string;
-  readonly title: string;
-  readonly rule: Recurrence;
-}
-
-### build/index.d.ts#StockLog
-interface StockLog {
-  append(event: StockEvent): Promise<AppendResult>;
-  events(): Promise<StockEvent[]>;
-  state(): Promise<StockState>;
-}
-
-### build/index.d.ts#StockState
-interface StockState {
-  readonly lots: readonly Lot[];
-  readonly removed: readonly RemovedLot[];
-  readonly problems: readonly string[];
-}
-
-### build/index.d.ts#amounts
-export declare function amounts(lots: readonly Lot[], yields: readonly ProductYield[], at: IsoDate): Map<string, number>;
-
-### build/index.d.ts#byDue
-export declare function byDue(lots: readonly Lot[]): Lot[];
-
-### build/index.d.ts#drawFirstExpiring
-export declare function drawFirstExpiring(lots: readonly Lot[], product: string, units: number, at: IsoDate): DrawPlan;
-
-### build/index.d.ts#dueDate
-export declare function dueDate(rule: Exclude<DueRule, {
-  readonly kind: "none";
-}>, bought: IsoDate, label?: IsoDate): IsoDate;
-export declare function dueDate(rule: DueRule, bought: IsoDate, label?: IsoDate): IsoDate | undefined;
-
-### build/index.d.ts#foldLog
-export declare function foldLog(events: Iterable<StockEvent>): StockState;
-
-### build/index.d.ts#isUsable
-export declare function isUsable(lot: Lot, at: IsoDate): boolean;
-
-### build/index.d.ts#rotationDate
-export declare function rotationDate(lot: Lot, useRate: number, leadDays: number): IsoDate | undefined;
-
-### build/index.d.ts#rotationTasks
-export declare function rotationTasks(at: IsoDate, lots: readonly Lot[], useRates: Readonly<Record<string, number>>, leadDays: number): Task[];
-
-### build/index.d.ts#routineProblems
-export declare function routineProblems(routines: readonly Routine[]): string[];
-
-### build/index.d.ts#routineTasks
-export declare function routineTasks(at: IsoDate, routines: readonly Routine[], lastDone?: Readonly<Record<string, IsoDate>>): Task[];
-
-### build/index.d.ts#sortTasks
-export declare function sortTasks(tasks: readonly Task[]): Task[];
-
-### build/index.d.ts#stockLog
-export declare function stockLog(storage: LogStorage): StockLog;
-
-### build/index.d.ts#tasksWithin
-export declare function tasksWithin(tasks: readonly Task[], at: IsoDate, days: number): Task[];
-
-### build/types.chunk.d.ts#DueRule
+### .#DueRule
 export type DueRule = {
   readonly kind: "label";
 } | {
@@ -213,10 +80,17 @@ export type DueRule = {
   readonly source?: SourceId;
 };
 
-### build/types.chunk.d.ts#IsoDate
+### .#IsoDate
 export type IsoDate = string;
 
-### build/types.chunk.d.ts#Lot
+### .#LogStorage
+interface LogStorage {
+  get(id: string): Promise<StockEvent | undefined>;
+  getAll(): Promise<StockEvent[]>;
+  set(id: string, value: StockEvent): Promise<void>;
+}
+
+### .#Lot
 export interface Lot {
   readonly id: string;
   readonly product: string;
@@ -227,10 +101,10 @@ export interface Lot {
   readonly price?: number;
 }
 
-### build/types.chunk.d.ts#PlaceId
+### .#PlaceId
 export type PlaceId = string;
 
-### build/types.chunk.d.ts#ProductYield
+### .#ProductYield
 export interface ProductYield {
   readonly product: string;
   readonly resource: string;
@@ -238,13 +112,29 @@ export interface ProductYield {
   readonly due: DueRule;
 }
 
-### build/types.chunk.d.ts#RemoveReason
+### .#RemoveReason
 export type RemoveReason = "due" | "lost" | "moved";
 
-### build/types.chunk.d.ts#SourceId
+### .#RemovedLot
+interface RemovedLot {
+  readonly lot: Lot;
+  readonly at: string;
+  readonly why: RemoveReason;
+}
+
+### .#Routine
+interface Routine {
+  readonly id: string;
+  readonly kind: "check" | "drill" | "review" | "buy";
+  readonly ref: string;
+  readonly title: string;
+  readonly rule: Recurrence;
+}
+
+### .#SourceId
 export type SourceId = string;
 
-### build/types.chunk.d.ts#StockEvent
+### .#StockEvent
 export type StockEvent = {
   readonly id: string;
   readonly kind: "add";
@@ -269,7 +159,21 @@ export type StockEvent = {
   readonly why: RemoveReason;
 };
 
-### build/types.chunk.d.ts#Task
+### .#StockLog
+interface StockLog {
+  append(event: StockEvent): Promise<AppendResult>;
+  events(): Promise<StockEvent[]>;
+  state(): Promise<StockState>;
+}
+
+### .#StockState
+interface StockState {
+  readonly lots: readonly Lot[];
+  readonly removed: readonly RemovedLot[];
+  readonly problems: readonly string[];
+}
+
+### .#Task
 export interface Task {
   readonly id: string;
   readonly kind: "rotate" | "check" | "drill" | "review" | "buy";
@@ -277,3 +181,99 @@ export interface Task {
   readonly ref: string;
   readonly title: string;
 }
+
+### .#amounts
+export declare function amounts(lots: readonly Lot[], yields: readonly ProductYield[], at: IsoDate): Map<string, number>;
+
+### .#byDue
+export declare function byDue(lots: readonly Lot[]): Lot[];
+
+### .#drawFirstExpiring
+export declare function drawFirstExpiring(lots: readonly Lot[], product: string, units: number, at: IsoDate): DrawPlan;
+
+### .#dueDate
+export declare function dueDate(rule: Exclude<DueRule, {
+  readonly kind: "none";
+}>, bought: IsoDate, label?: IsoDate): IsoDate;
+export declare function dueDate(rule: DueRule, bought: IsoDate, label?: IsoDate): IsoDate | undefined;
+
+### .#foldLog
+export declare function foldLog(events: Iterable<StockEvent>): StockState;
+
+### .#isUsable
+export declare function isUsable(lot: Lot, at: IsoDate): boolean;
+
+### .#rotationDate
+export declare function rotationDate(lot: Lot, useRate: number, leadDays: number): IsoDate | undefined;
+
+### .#rotationTasks
+export declare function rotationTasks(at: IsoDate, lots: readonly Lot[], useRates: Readonly<Record<string, number>>, leadDays: number): Task[];
+
+### .#routineProblems
+export declare function routineProblems(routines: readonly Routine[]): string[];
+
+### .#routineTasks
+export declare function routineTasks(at: IsoDate, routines: readonly Routine[], lastDone?: Readonly<Record<string, IsoDate>>): Task[];
+
+### .#sortTasks
+export declare function sortTasks(tasks: readonly Task[]): Task[];
+
+### .#stockLog
+export declare function stockLog(storage: LogStorage): StockLog;
+
+### .#tasksWithin
+export declare function tasksWithin(tasks: readonly Task[], at: IsoDate, days: number): Task[];
+
+### ./foodkeeper#FOODKEEPER_PRODUCTS
+export declare const FOODKEEPER_PRODUCTS: readonly FoodKeeperProduct[];
+
+### ./foodkeeper#FOODKEEPER_SOURCE
+export declare const FOODKEEPER_SOURCE: FoodKeeperSource;
+
+### ./foodkeeper#FoodKeeperBase
+interface FoodKeeperBase {
+  readonly id: number;
+  readonly name: string | null;
+  readonly subtitle: string | null;
+  readonly category: string | null;
+  readonly keywords: string | null;
+  readonly basis: "purchase" | "stored";
+}
+
+### ./foodkeeper#FoodKeeperIndefinite
+interface FoodKeeperIndefinite extends FoodKeeperBase {
+  readonly unit: "indefinitely";
+  readonly min?: never;
+  readonly max?: never;
+}
+
+### ./foodkeeper#FoodKeeperProduct
+type FoodKeeperProduct = FoodKeeperTimed | FoodKeeperIndefinite;
+
+### ./foodkeeper#FoodKeeperSource
+export interface FoodKeeperSource {
+  readonly id: string;
+  readonly title: string;
+  readonly url: string;
+  readonly license: string;
+  readonly licenseUrl: string;
+  readonly version: number;
+  readonly versionDate: string;
+}
+
+### ./foodkeeper#FoodKeeperTimed
+interface FoodKeeperTimed extends FoodKeeperBase {
+  readonly min: number;
+  readonly max: number;
+  readonly unit: "day" | "week" | "month" | "year";
+}
+
+### ./foodkeeper#findFoodKeeper
+export declare function findFoodKeeper(query: string): FoodKeeperProduct[];
+
+### ./foodkeeper#foodKeeperRule
+export declare function foodKeeperRule(product: FoodKeeperProduct, end?: "min" | "max"): DueRule;
+
+### ./foodkeeper#shelfLifeDays
+export declare function shelfLifeDays(product: FoodKeeperTimed, end?: "min" | "max"): number;
+export declare function shelfLifeDays(product: FoodKeeperProduct, end?: "min" | "max"): number | undefined;
